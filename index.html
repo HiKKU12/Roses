@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine's Greeting</title>
+<style>
+  * {margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;}
+  body, html {width:100%;height:100%;display:flex;justify-content:center;align-items:center;background:#ffe6e6;}
+  .container {width:90%;max-width:600px;height:90%;border:5px solid #ff4d6d;border-radius:20px;display:flex;justify-content:center;align-items:center;position:relative;flex-direction:column;background:#fff0f5;overflow:hidden;}
+  .page {position:absolute;width:100%;height:100%;top:0;left:0;display:none;flex-direction:column;justify-content:center;align-items:center;padding:20px;text-align:center;}
+  .visible {display:flex;}
+  button {padding:10px 20px;margin-top:20px;border:none;border-radius:10px;background:#ff4d6d;color:white;font-size:18px;cursor:pointer;}
+  img {max-width:150px;margin:10px;cursor:pointer;border-radius:15px;}
+  .message-box {margin-top:20px;padding:15px;border:2px solid #ff4d6d;border-radius:15px;background:#fff0f5;min-height:80px;width:80%;position:relative;}
+  .writing {white-space:pre-wrap;display:inline-block;}
+  .envelope {width:150px;cursor:pointer;margin-top:20px;transition:transform 0.5s;}
+  .envelope.open {transform:rotateX(180deg);}
+  audio {display:none;}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Page 1 -->
+  <div class="page visible" id="page1">
+    <div class="message-box">
+      <span id="msg1" class="writing"></span>
+    </div>
+    <button id="startBtn">Start</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="page2">
+    <img id="catGif" src="give.webp" alt="Cat giving flower">
+    <div>
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+      <button id="back2Btn">Back</button>
+    </div>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="page" id="page3">
+    <div>
+      <img src="roses1.png" class="rose" data-msg="You are my sunshine">
+      <img src="roses2.png" class="rose" data-msg="You make me happy">
+      <img src="roses3.png" class="rose" data-msg="Forever in my heart">
+      <img src="roses4.png" class="rose" data-msg="You are beautiful inside out">
+      <img src="roses5.png" class="rose" data-msg="Love you always">
+    </div>
+    <div class="message-box" id="roseMsg"></div>
+    <img src="envelope.png" class="envelope" id="envelope" alt="Envelope">
+    <button id="continue3Btn" style="display:none;">Continue</button>
+  </div>
+
+  <!-- Page 4 -->
+  <div class="page" id="page4">
+    <div class="message-box">
+      <span id="msg4" class="writing"></span>
+    </div>
+  </div>
+
+</div>
+
+<audio id="bgSong" src="until-i-found-u.mp3" autoplay loop></audio>
+
+<script>
+  // Page references
+  const page1 = document.getElementById('page1');
+  const page2 = document.getElementById('page2');
+  const page3 = document.getElementById('page3');
+  const page4 = document.getElementById('page4');
+
+  // Page 1 - Writing effect
+  const message1 = "Happy Valentine's Day baby from bai hahahaha";
+  const msg1Elem = document.getElementById('msg1');
+  const startBtn = document.getElementById('startBtn');
+  function typeWriter(text, elem, speed=50, callback=null) {
+    let i=0;
+    elem.textContent = '';
+    const interval = setInterval(()=>{
+      if(i<text.length){
+        elem.textContent += text.charAt(i);
+        i++;
+      } else {
+        clearInterval(interval);
+        if(callback) callback();
+      }
+    }, speed);
+  }
+
+  startBtn.addEventListener('click', ()=> {
+    typeWriter(message1, msg1Elem, 50, ()=> {
+      page1.classList.remove('visible');
+      page2.classList.add('visible');
+    });
+  });
+
+  // Page 2 buttons
+  document.getElementById('yesBtn').addEventListener('click', ()=> {
+    page2.classList.remove('visible');
+    page3.classList.add('visible');
+  });
+  document.getElementById('noBtn').addEventListener('click', ()=> {
+    document.getElementById('catGif').src = 'cry.gif';
+  });
+  document.getElementById('back2Btn').addEventListener('click', ()=> {
+    page2.classList.remove('visible');
+    page1.classList.add('visible');
+  });
+
+  // Page 3 - Roses clickable
+  const roses = document.querySelectorAll('.rose');
+  const roseMsg = document.getElementById('roseMsg');
+  const envelope = document.getElementById('envelope');
+  const continue3Btn = document.getElementById('continue3Btn');
+  roses.forEach(rose=>{
+    rose.addEventListener('click', ()=>{
+      roseMsg.textContent = rose.dataset.msg;
+      continue3Btn.style.display = 'inline-block';
+    });
+  });
+
+  // Envelope click
+  envelope.addEventListener('click', ()=>{
+    envelope.classList.add('open');
+    setTimeout(()=> {
+      page3.classList.remove('visible');
+      page4.classList.add('visible');
+      typeWriter("My love, you complete me. Always yours ❤️", document.getElementById('msg4'));
+    }, 1000);
+  });
+
+  continue3Btn.addEventListener('click', ()=> {
+    envelope.click();
+  });
+</script>
+
+</body>
+</html>
